@@ -1,6 +1,8 @@
 // The Swift Programming Language
 // https://docs.swift.org/swift-book
 
+import MyMacrosMacros
+
 /// A macro that produces both a value and a string containing the
 /// source code that generated the value. For example,
 ///
@@ -45,3 +47,21 @@ public macro storageBacked() = #externalMacro(module: "MyMacrosMacros", type: "S
 
 @attached(extension, conformances: Error)
 public macro errorType() = #externalMacro(module: "MyMacrosMacros", type: "ErrorTypeMacro")
+
+@attached(peer)
+public macro coreKey<V>(_ default: V? = nil) = #externalMacro(module: "MyMacrosMacros", type: "CustomKeyMacro")
+
+@attached(peer)
+public macro coreKey() = #externalMacro(module: "MyMacrosMacros", type: "CustomKeyMacro")
+
+@attached(peer)
+public macro ignoredKey() = #externalMacro(module: "MyMacrosMacros", type: "CustomKeyMacro")
+
+@attached(peer)
+public macro optionalKey() = #externalMacro(module: "MyMacrosMacros", type: "CustomKeyMacro")
+
+@attached(peer)
+public macro customKey<V>(_ key: String = "", customDecode: ((String) -> V)? = nil) = #externalMacro(module: "MyMacrosMacros", type: "CustomKeyMacro")
+
+@attached(peer)
+public macro customKey(_ key: String = "") = #externalMacro(module: "MyMacrosMacros", type: "CustomKeyMacro")

@@ -212,6 +212,8 @@ public struct DeinitLogMacro: MemberMacro {
             throw MacroExpansionErrorMessage("Can only declare classes.")
         }
         
+        print(declaration.as(ClassDeclSyntax.self)!.memberBlock)
+        
         return [
             #"deinit { print("\(self) was deinited.") }"#,
         ]
@@ -225,6 +227,13 @@ public struct GetterMembersMacro: MemberAttributeMacro {
         providingAttributesFor member: some DeclSyntaxProtocol,
         in context: some MacroExpansionContext
     ) throws -> [AttributeSyntax] {
+        if let variable = member.as(VariableDeclSyntax.self) {
+            if let attribute = variable.attributes.first?.as(AttributeSyntax.self) {
+                print(attribute.attributeName)
+                print(attribute.arguments)
+            }
+            print(variable)
+        }
         guard
             let variable = member.as(VariableDeclSyntax.self),
             let binding = variable.bindings.first,
@@ -288,6 +297,16 @@ public struct ErrorTypeMacro: ExtensionMacro {
     }
 }
 
+public struct CustomKeyMacro: PeerMacro {
+    public static func expansion(
+        of node: AttributeSyntax,
+        providingPeersOf declaration: some DeclSyntaxProtocol,
+        in context: some MacroExpansionContext
+    ) throws -> [DeclSyntax] {
+        []
+    }
+}
+
 // MARK: - MyMacrosPlugin
 
 @main
@@ -305,5 +324,6 @@ struct MyMacrosPlugin: CompilerPlugin {
         GetterMembersMacro.self,
         StorgeBackedMacro.self,
         ErrorTypeMacro.self,
+        CustomKeyMacro.self,
     ]
 }
